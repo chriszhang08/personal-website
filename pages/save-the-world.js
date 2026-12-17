@@ -25,10 +25,10 @@ export default function SaveTheWorld() {
   return (
     <>
       <Logo/>
-      <Flex w="100%" justify="center" direction="row" paddingY={8} bgColor="#000000">
+      <Flex w="100%" justify="center" direction="row" paddingY={8} bgColor="var(--surface-100)">
         <Stack w={["90%", "80%", "65%", "50%", "40%"]} spacing={8}>
           {/* Climate Change Section */}
-          <Typography variant="h3" color="#ffffff" align="center">
+          <Typography variant="h3" color="var(--ink)" align="center">
             Climate Change is today's problem.
           </Typography>
           {showClimateClock && (
@@ -42,7 +42,7 @@ export default function SaveTheWorld() {
           )}
 
           {/* Blog Section */}
-          <Heading as="h2" size="lg" color="#ffffff" textAlign="center" mt={8}>
+          <Heading as="h2" size="lg" color="var(--ink)" textAlign="center" mt={8}>
             Blog Section
           </Heading>
           <Blog />

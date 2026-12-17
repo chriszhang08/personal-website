@@ -156,7 +156,7 @@ export default function Gallery() {
           padding: "110px 26px 80px",
           background:
             "radial-gradient(ellipse 120% 90% at 50% 22%, #1c1636 0%, #110d24 38%, #08061333 64%, #050409 100%)",
-          fontFamily: "Manrope, system-ui, sans-serif",
+          fontFamily: "var(--font-sans)",
           color: "#fff",
         }}
       >

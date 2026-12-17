@@ -5,10 +5,10 @@ import cities, { citiesById } from "../constants/cities";
 import CityPopup from "./CityPopup";
 
 const PALETTE = {
-  ocean: "#15294d",
-  land: "#5cba8e",
-  edge: "#3f9a72",
-  atmosphere: "#5fd0e0",
+  ocean: "#1d3a3d",
+  land: "#95bf74",
+  edge: "#659b5e",
+  atmosphere: "#99ddc8",
 };
 
 const COUNTRIES_URL =

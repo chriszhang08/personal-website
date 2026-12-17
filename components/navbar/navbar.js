@@ -13,7 +13,7 @@ const linkBase = {
   padding: "8px 12px",
   borderRadius: 8,
   letterSpacing: ".01em",
-  fontFamily: "Manrope, system-ui, sans-serif",
+  fontFamily: "var(--font-sans)",
   transition: "color .15s, background .15s",
 };
 
@@ -23,17 +23,17 @@ const NavLink = ({ href, active, children }) => (
     style={{
       ...linkBase,
       fontWeight: active ? 600 : 500,
-      color: active ? "#fff" : "rgba(255,255,255,.72)",
+      color: active ? "var(--ink)" : "var(--ink-muted)",
     }}
     onMouseEnter={(e) => {
       if (!active) {
-        e.currentTarget.style.color = "#fff";
-        e.currentTarget.style.background = "rgba(255,255,255,.07)";
+        e.currentTarget.style.color = "var(--ink)";
+        e.currentTarget.style.background = "rgba(153,221,200,.12)";
       }
     }}
     onMouseLeave={(e) => {
       if (!active) {
-        e.currentTarget.style.color = "rgba(255,255,255,.72)";
+        e.currentTarget.style.color = "var(--ink-muted)";
         e.currentTarget.style.background = "transparent";
       }
     }}
@@ -71,7 +71,7 @@ const ArchiveDropdown = ({ activePath }) => {
         style={{
           ...linkBase,
           fontWeight: active ? 600 : 500,
-          color: active ? "#fff" : "rgba(255,255,255,.72)",
+          color: active ? "var(--ink)" : "var(--ink-muted)",
           background: "transparent",
           border: 0,
           cursor: "pointer",
@@ -79,13 +79,13 @@ const ArchiveDropdown = ({ activePath }) => {
         }}
         onMouseEnter={(e) => {
           if (!active) {
-            e.currentTarget.style.color = "#fff";
-            e.currentTarget.style.background = "rgba(255,255,255,.07)";
+            e.currentTarget.style.color = "var(--ink)";
+            e.currentTarget.style.background = "rgba(153,221,200,.12)";
           }
         }}
         onMouseLeave={(e) => {
           if (!active) {
-            e.currentTarget.style.color = "rgba(255,255,255,.72)";
+            e.currentTarget.style.color = "var(--ink-muted)";
             e.currentTarget.style.background = "transparent";
           }
         }}
@@ -99,13 +99,13 @@ const ArchiveDropdown = ({ activePath }) => {
             top: "calc(100% + 6px)",
             right: 0,
             minWidth: 200,
-            background: "rgba(17,13,33,.96)",
-            border: "1px solid rgba(255,255,255,.1)",
-            borderRadius: 12,
+            background: "rgba(27,43,40,.96)",
+            border: "1px solid var(--line)",
+            borderRadius: "var(--radius-md)",
             padding: 6,
             backdropFilter: "blur(12px)",
             WebkitBackdropFilter: "blur(12px)",
-            boxShadow: "0 18px 50px rgba(0,0,0,.5)",
+            boxShadow: "var(--shadow-lift)",
           }}
         >
           <div
@@ -113,7 +113,7 @@ const ArchiveDropdown = ({ activePath }) => {
               fontSize: 10,
               letterSpacing: ".1em",
               textTransform: "uppercase",
-              color: "rgba(255,255,255,.35)",
+              color: "var(--ink-muted)",
               padding: "8px 10px 4px",
             }}
           >
@@ -128,18 +128,18 @@ const ArchiveDropdown = ({ activePath }) => {
                 display: "block",
                 textDecoration: "none",
                 fontSize: 13,
-                color: "rgba(255,255,255,.82)",
+                color: "var(--ink)",
                 padding: "8px 10px",
                 borderRadius: 7,
-                fontFamily: "Manrope, system-ui, sans-serif",
+                fontFamily: "var(--font-sans)",
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.background = "rgba(255,255,255,.07)";
-                e.currentTarget.style.color = "#fff";
+                e.currentTarget.style.background = "rgba(153,221,200,.12)";
+                e.currentTarget.style.color = "var(--ink)";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.background = "transparent";
-                e.currentTarget.style.color = "rgba(255,255,255,.82)";
+                e.currentTarget.style.color = "var(--ink)";
               }}
             >
               {item.label}
@@ -164,8 +164,8 @@ const SocialIcon = ({ href, title, hoverColor, children }) => (
       width: 34,
       height: 34,
       borderRadius: 9,
-      color: "rgba(255,255,255,.78)",
-      border: "1px solid rgba(255,255,255,.12)",
+      color: "var(--ink-muted)",
+      border: "1px solid var(--line)",
       transition: "color .15s, border-color .15s, background .15s",
     }}
     onMouseEnter={(e) => {
@@ -174,8 +174,8 @@ const SocialIcon = ({ href, title, hoverColor, children }) => (
       e.currentTarget.style.background = hoverColor.bg;
     }}
     onMouseLeave={(e) => {
-      e.currentTarget.style.color = "rgba(255,255,255,.78)";
-      e.currentTarget.style.borderColor = "rgba(255,255,255,.12)";
+      e.currentTarget.style.color = "var(--ink-muted)";
+      e.currentTarget.style.borderColor = "var(--line)";
       e.currentTarget.style.background = "transparent";
     }}
   >
@@ -201,10 +201,10 @@ const Navbar = () => {
         padding: "0 26px",
         zIndex: 20,
         background:
-          "linear-gradient(to bottom, rgba(8,6,18,.72), rgba(8,6,18,0))",
+          "linear-gradient(to bottom, rgba(27,43,40,.8), rgba(27,43,40,0))",
         backdropFilter: "blur(8px)",
         WebkitBackdropFilter: "blur(8px)",
-        fontFamily: "Manrope, system-ui, sans-serif",
+        fontFamily: "var(--font-sans)",
       }}
     >
       <Link
@@ -217,13 +217,12 @@ const Navbar = () => {
         }}
       >
         <img
-          src="/logo.png"
+          src="/logo-pearl.png"
           alt="Chris Zhang logo"
           style={{
             height: 40,
             width: "auto",
             display: "block",
-            filter: "invert(1) brightness(1.1)",
           }}
         />
         <span
@@ -237,7 +236,7 @@ const Navbar = () => {
             style={{
               fontWeight: 700,
               fontSize: 16,
-              color: "#fff",
+              color: "var(--ink)",
               letterSpacing: ".01em",
             }}
           >
@@ -246,7 +245,7 @@ const Navbar = () => {
           <span
             style={{
               fontSize: 11,
-              color: "rgba(255,255,255,.5)",
+              color: "var(--ink-muted)",
               letterSpacing: ".02em",
             }}
           >
@@ -271,7 +270,7 @@ const Navbar = () => {
           style={{
             width: 1,
             height: 22,
-            background: "rgba(255,255,255,.14)",
+            background: "var(--line)",
             margin: "0 8px",
           }}
         />
@@ -280,9 +279,9 @@ const Navbar = () => {
           href="https://github.com/chriszhang08"
           title="GitHub"
           hoverColor={{
-            color: "#f5c542",
-            border: "rgba(245,197,66,.5)",
-            bg: "rgba(245,197,66,.08)",
+            color: "var(--brand)",
+            border: "rgba(153,221,200,.5)",
+            bg: "rgba(153,221,200,.1)",
           }}
         >
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
@@ -294,9 +293,9 @@ const Navbar = () => {
           href="https://www.linkedin.com/in/chriszhang08/"
           title="LinkedIn"
           hoverColor={{
-            color: "#5fd0e0",
-            border: "rgba(95,208,224,.5)",
-            bg: "rgba(95,208,224,.08)",
+            color: "var(--brand)",
+            border: "rgba(153,221,200,.5)",
+            bg: "rgba(153,221,200,.1)",
           }}
         >
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
@@ -308,9 +307,9 @@ const Navbar = () => {
           href="https://substack.com/@chriszhang08"
           title="Substack"
           hoverColor={{
-            color: "#ff8c5a",
-            border: "rgba(255,140,90,.5)",
-            bg: "rgba(255,140,90,.08)",
+            color: "var(--brand)",
+            border: "rgba(153,221,200,.5)",
+            bg: "rgba(153,221,200,.1)",
           }}
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">

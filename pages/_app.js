@@ -12,19 +12,41 @@ import { Analytics } from "@vercel/analytics/react";
 // Custom Chakra UI theme
 const customChakraTheme = {
   ...chakraTheme,
+  fonts: {
+    ...chakraTheme.fonts,
+    heading: '"Fraunces", Georgia, serif',
+    body: '"Figtree", system-ui, sans-serif',
+  },
   colors: {
     ...chakraTheme.colors,
-    purple: "#692ba8", // Custom color override
+    brand: {
+      500: "#99ddc8",
+      600: "#556f44",
+    },
   },
 };
 
 // Custom Material-UI theme
 const customMuiTheme = createTheme({
   palette: {
-    mode: "light", // Or 'dark' depending on preference
+    mode: "dark",
     primary: {
-      main: "#692ba8", // Custom primary color
+      main: "#99ddc8",
     },
+    background: {
+      default: "#1b2b28",
+      paper: "#283f3b",
+    },
+    text: {
+      primary: "#eaf4ec",
+      secondary: "#a9c2b6",
+    },
+  },
+  typography: {
+    fontFamily: '"Figtree", system-ui, sans-serif',
+    h1: { fontFamily: '"Fraunces", Georgia, serif', fontWeight: 500 },
+    h2: { fontFamily: '"Fraunces", Georgia, serif', fontWeight: 500 },
+    h3: { fontFamily: '"Fraunces", Georgia, serif', fontWeight: 500 },
   },
 });
 
@@ -35,8 +57,8 @@ export default function App({ Component, pageProps }) {
         <CssBaseline />
         <Flex direction={"column"} flexFlow="column" minHeight="100vh">
           <Head>
-            <title>Your Website</title>
-            <meta name="description" content="Description of your website" />
+            <title>Chris Zhang</title>
+            <meta name="description" content="Chris Zhang: technology for environmental impact." />
           </Head>
           <Navbar />
           {/* Main content */}

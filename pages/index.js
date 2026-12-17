@@ -14,9 +14,9 @@ function Stars({ count = 180 }) {
       "#ffffff",
       "#ffffff",
       "#ffffff",
-      "#d9e6ff",
-      "#fff0c2",
-      "#cdeaf2",
+      "#dff3ea",
+      "#e9f2d6",
+      "#99ddc8",
     ];
     setStars(
       Array.from({ length: count }, () => {
@@ -78,9 +78,9 @@ export default function Home() {
           position: "fixed",
           inset: 0,
           overflow: "hidden",
-          fontFamily: "Manrope, system-ui, sans-serif",
+          fontFamily: "var(--font-sans)",
           background:
-            "radial-gradient(ellipse 120% 90% at 50% 22%, #1c1636 0%, #110d24 38%, #08061333 64%, #050409 100%)",
+            "radial-gradient(ellipse 120% 90% at 50% 22%, #223633 0%, #1b2b28 42%, #142220 72%, #0f1a18 100%)",
         }}
       >
         <Stars />
@@ -97,7 +97,7 @@ export default function Home() {
             zIndex: 2,
             pointerEvents: "none",
             background:
-              "radial-gradient(circle, rgba(95,208,224,.20) 0%, rgba(95,208,224,.06) 42%, rgba(95,208,224,0) 64%)",
+              "radial-gradient(circle, rgba(153,221,200,.20) 0%, rgba(153,221,200,.06) 42%, rgba(153,221,200,0) 64%)",
             filter: "blur(4px)",
           }}
         />
@@ -113,7 +113,7 @@ export default function Home() {
             zIndex: 6,
             fontSize: 12,
             letterSpacing: ".06em",
-            color: "rgba(255,255,255,.4)",
+            color: "var(--ink-muted)",
             pointerEvents: "none",
             textTransform: "uppercase",
           }}

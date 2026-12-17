@@ -129,7 +129,7 @@ function ImageBlock({ src, alt, caption }) {
 export function LinkCardBlock({
   href,
   eyebrow,
-  eyebrowColor = "#ff8c5a",
+  eyebrowColor = "#99ddc8",
   title,
   description,
   body,
@@ -302,7 +302,7 @@ export default function CityPopup({ city, onClose }) {
         maxHeight: "calc(100vh - 110px)",
         overflowY: "auto",
         zIndex: 30,
-        background: "rgba(15,12,28,.86)",
+        background: "rgba(27,43,40,.9)",
         backdropFilter: "blur(16px)",
         WebkitBackdropFilter: "blur(16px)",
         border: "1px solid rgba(255,255,255,.13)",
@@ -310,7 +310,7 @@ export default function CityPopup({ city, onClose }) {
         padding: 24,
         boxShadow: "0 24px 70px rgba(0,0,0,.55)",
         animation: "cityPopIn .34s cubic-bezier(.2,.7,.2,1)",
-        fontFamily: "Manrope, system-ui, sans-serif",
+        fontFamily: "var(--font-sans)",
       }}
     >
       <button
