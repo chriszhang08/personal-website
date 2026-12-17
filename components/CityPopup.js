@@ -7,7 +7,7 @@
 //   { type: 'image',      src, alt?, caption? }
 //   { type: 'link-card',  href, eyebrow, eyebrowColor?, title, description?, body?, cta? }
 //   { type: 'iframe',     src, title?, aspectRatio? }  // aspectRatio defaults to '16/9'
-import React from "react";
+import React, { useEffect } from "react";
 import { media } from "../lib/media";
 
 function HeaderBlock({ text, accent }) {
@@ -48,9 +48,10 @@ function TitleBlock({ text }) {
   return (
     <h2
       style={{
-        fontSize: 23,
-        fontWeight: 800,
-        color: "#fff",
+        fontFamily: "var(--font-display)",
+        fontSize: 24,
+        fontWeight: 500,
+        color: "var(--ink)",
         lineHeight: 1.15,
         margin: 0,
         marginBottom: 4,
@@ -290,6 +291,15 @@ function renderBlock(block, i, accent) {
 }
 
 export default function CityPopup({ city, onClose }) {
+  useEffect(() => {
+    if (!city) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [city, onClose]);
+
   if (!city) return null;
   return (
     <div

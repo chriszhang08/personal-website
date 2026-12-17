@@ -68,6 +68,8 @@ const ArchiveDropdown = ({ activePath }) => {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
+        aria-haspopup="true"
+        aria-expanded={open}
         style={{
           ...linkBase,
           fontWeight: active ? 600 : 500,
@@ -75,7 +77,6 @@ const ArchiveDropdown = ({ activePath }) => {
           background: "transparent",
           border: 0,
           cursor: "pointer",
-          font: "inherit",
         }}
         onMouseEnter={(e) => {
           if (!active) {
@@ -90,7 +91,26 @@ const ArchiveDropdown = ({ activePath }) => {
           }
         }}
       >
-        Archive ▾
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+          Archive
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            style={{
+              transition: "transform .15s",
+              transform: open ? "rotate(180deg)" : "none",
+            }}
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </span>
       </button>
       {open && (
         <div
@@ -157,6 +177,8 @@ const SocialIcon = ({ href, title, hoverColor, children }) => (
     target="_blank"
     rel="noopener"
     title={title}
+    aria-label={title}
+    className="nav-social"
     style={{
       display: "flex",
       alignItems: "center",
@@ -189,6 +211,7 @@ const Navbar = () => {
 
   return (
     <nav
+      className="site-nav"
       style={{
         position: "fixed",
         top: 0,
@@ -209,6 +232,7 @@ const Navbar = () => {
     >
       <Link
         href="/"
+        className="nav-brand"
         style={{
           display: "flex",
           alignItems: "center",
@@ -243,6 +267,7 @@ const Navbar = () => {
             Chris Zhang
           </span>
           <span
+            className="nav-tagline"
             style={{
               fontSize: 11,
               color: "var(--ink-muted)",
@@ -267,6 +292,7 @@ const Navbar = () => {
         <ArchiveDropdown activePath={path} />
 
         <div
+          className="nav-divider"
           style={{
             width: 1,
             height: 22,

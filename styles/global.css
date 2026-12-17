@@ -70,3 +70,22 @@ h3 {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Navbar on narrow screens: inline styles set the desktop layout, so these
+   overrides need !important. */
+@media (max-width: 720px) {
+  .site-nav {
+    padding: 0 12px !important;
+  }
+  .nav-tagline,
+  .nav-divider,
+  .nav-social {
+    display: none !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .nav-brand > span {
+    display: none !important;
+  }
+}

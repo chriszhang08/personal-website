@@ -4,7 +4,7 @@ const prague = {
   label: "Prague",
   lat: 50.08,
   lon: 14.42,
-  accent: "#f5c542",
+  accent: "#99ddc8",
   blocks: [
     {
       type: "header",

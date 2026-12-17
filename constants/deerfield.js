@@ -4,7 +4,7 @@ const deerfield = {
   label: "Deerfield",
   lat: 42.1542,
   lon: -87.9075,
-  accent: "#f5c542",
+  accent: "#99ddc8",
   blocks: [
     {
       type: "header",
@@ -25,11 +25,6 @@ const deerfield = {
       analyze energy consumption data from smart appliances, and helping out with customer visits to the 
       innovation lab. Working on the lab was so cool, they had so many business units and products under one roof, 
       so I got to play with so many different technologies and tools like drones and smart police cars.`,
-    },
-    {
-      type: "image",
-      src: "travelpics/prague-film.jpg",
-      alt: "Me directing a short film in Prague",
     },
   ],
 };

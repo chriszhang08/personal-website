@@ -9,9 +9,24 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Analytics } from "@vercel/analytics/react";
 
+// The site is dark-only. Chakra writes data-theme="<mode>" on <html>, which
+// would switch tokens.css to the light palette, so pin its colour mode to dark
+// and ignore any mode saved in localStorage from the old site.
+const darkOnlyColorModeManager = {
+  type: "localStorage",
+  ssr: false,
+  get: () => "dark",
+  set: () => {},
+};
+
 // Custom Chakra UI theme
 const customChakraTheme = {
   ...chakraTheme,
+  config: {
+    ...chakraTheme.config,
+    initialColorMode: "dark",
+    useSystemColorMode: false,
+  },
   fonts: {
     ...chakraTheme.fonts,
     heading: '"Fraunces", Georgia, serif',
@@ -52,7 +67,10 @@ const customMuiTheme = createTheme({
 
 export default function App({ Component, pageProps }) {
   return (
-    <ChakraProvider theme={customChakraTheme}>
+    <ChakraProvider
+      theme={customChakraTheme}
+      colorModeManager={darkOnlyColorModeManager}
+    >
       <ThemeProvider theme={customMuiTheme}>
         <CssBaseline />
         <Flex direction={"column"} flexFlow="column" minHeight="100vh">

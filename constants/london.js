@@ -4,7 +4,7 @@ const london = {
   label: "London",
   lat: 51.51,
   lon: -0.13,
-  accent: "#f5c542",
+  accent: "#99ddc8",
   blocks: [
     {
       type: "header",

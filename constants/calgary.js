@@ -4,7 +4,7 @@ const calgary = {
   label: "Calgary",
   lat: 51.0447,
   lon: -114.0719,
-  accent: "#f5c542",
+  accent: "#99ddc8",
   blocks: [
     {
       type: "header",

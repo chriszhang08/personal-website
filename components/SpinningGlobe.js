@@ -14,20 +14,29 @@ const PALETTE = {
 const COUNTRIES_URL =
   "https://unpkg.com/three-globe/example/country-polygons/ne_110m_admin_0_countries.geojson";
 
-const PIN_SIZE = 14;
-const HOME_SIZE = 22;
-const LOGO_SIZE = 26;
+const PIN_SIZE = 16;
+const HOME_SIZE = 24;
+const LOGO_SIZE = 28;
+// Invisible hit area around each marker so pins are easy to click and tap.
+const HIT_SIZE = 36;
+
+// Pin colours come from the Odysseus palette. Work pins are dark slate with a
+// pearl-aqua ring; travel pins are pearl aqua with a slate ring. Both stay
+// legible over the dark ocean and the willow-green land.
+const PIN_STYLES = {
+  work: { fill: "#283f3b", ring: "#99ddc8" },
+  travel: { fill: "#99ddc8", ring: "#283f3b" },
+};
 
 // TODO: replace with the actual uploaded filename for the Michigan M asset.
 const MICHIGAN_M_SRC = "/michigan-m.png";
 
-const PROFESSIONAL_IDS = new Set(["houston", "jupiter"]);
 const TRAVEL_IDS = new Set(["calgary", "prague"]);
 const HOME_IDS = new Set(["london"]);
 const LOGO_IDS = new Set(["annarbor"]);
 
-function dotMarkup(color, size) {
-  return `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${color};border:2px solid rgba(255,255,255,.85);box-shadow:0 2px 6px rgba(0,0,0,.5);transition:transform .15s;transform-origin:center;"></div>`;
+function dotMarkup({ fill, ring }, size) {
+  return `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${fill};border:2.5px solid ${ring};box-sizing:border-box;box-shadow:0 2px 6px rgba(0,0,0,.5);transition:transform .15s;transform-origin:center;"></div>`;
 }
 
 function starMarkup(size) {
@@ -53,15 +62,17 @@ function buildPinElement(city, onClick) {
     size = HOME_SIZE;
     innerHTML = starMarkup(size);
   } else if (TRAVEL_IDS.has(city.id)) {
-    innerHTML = dotMarkup("#1e90ff", size);
-  } else if (PROFESSIONAL_IDS.has(city.id)) {
-    innerHTML = dotMarkup("#000", size);
+    innerHTML = dotMarkup(PIN_STYLES.travel, size);
   } else {
-    innerHTML = dotMarkup("#000", size);
+    innerHTML = dotMarkup(PIN_STYLES.work, size);
   }
 
-  wrap.style.cssText = `width:${size}px;height:${size}px;cursor:pointer;pointer-events:auto;`;
+  wrap.style.cssText = `width:${HIT_SIZE}px;height:${HIT_SIZE}px;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;border-radius:50%;`;
   wrap.innerHTML = innerHTML;
+  wrap.tabIndex = 0;
+  wrap.setAttribute("role", "button");
+  wrap.setAttribute("aria-label", city.label || city.id);
+  wrap.title = city.label || "";
   const marker = wrap.firstElementChild;
 
   wrap.addEventListener("mouseenter", () => {
@@ -73,6 +84,12 @@ function buildPinElement(city, onClick) {
   wrap.addEventListener("click", (e) => {
     e.stopPropagation();
     onClick(city.id);
+  });
+  wrap.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      onClick(city.id);
+    }
   });
 
   return wrap;
@@ -199,6 +216,8 @@ export default function SpinningGlobe() {
             htmlElementVisibilityModifier={(el, isVisible) => {
               el.style.opacity = isVisible ? "1" : "0";
               el.style.pointerEvents = isVisible ? "auto" : "none";
+              el.tabIndex = isVisible ? 0 : -1;
+              el.setAttribute("aria-hidden", isVisible ? "false" : "true");
             }}
             onGlobeReady={handleReady}
           />
