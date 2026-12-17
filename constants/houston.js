@@ -4,6 +4,7 @@ const houston = {
   label: "Houston",
   lat: 29.76,
   lon: -95.37,
+  kind: "work",
   accent: "#99ddc8",
   blocks: [
     {

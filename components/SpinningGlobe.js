@@ -20,20 +20,15 @@ const LOGO_SIZE = 28;
 // Invisible hit area around each marker so pins are easy to click and tap.
 const HIT_SIZE = 36;
 
-// Pin colours come from the Odysseus palette. Work pins are dark slate with a
-// pearl-aqua ring; travel pins are pearl aqua with a slate ring. Both stay
-// legible over the dark ocean and the willow-green land.
+// Original pin icons: gold star for home, black dots for work, blue dots for
+// travel, the Michigan M for school. A white ring keeps the dots legible over
+// the dark ocean and the willow-green land.
 const PIN_STYLES = {
-  work: { fill: "#283f3b", ring: "#99ddc8" },
-  travel: { fill: "#99ddc8", ring: "#283f3b" },
+  work: { fill: "#000000", ring: "#ffffff" },
+  travel: { fill: "#1e90ff", ring: "#ffffff" },
 };
 
-// TODO: replace with the actual uploaded filename for the Michigan M asset.
 const MICHIGAN_M_SRC = "/michigan-m.png";
-
-const TRAVEL_IDS = new Set(["calgary", "prague"]);
-const HOME_IDS = new Set(["london"]);
-const LOGO_IDS = new Set(["annarbor"]);
 
 function dotMarkup({ fill, ring }, size) {
   return `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${fill};border:2.5px solid ${ring};box-sizing:border-box;box-shadow:0 2px 6px rgba(0,0,0,.5);transition:transform .15s;transform-origin:center;"></div>`;
@@ -55,18 +50,19 @@ function buildPinElement(city, onClick) {
 
   let innerHTML;
   let size = PIN_SIZE;
-  if (LOGO_IDS.has(city.id)) {
+  if (city.kind === "school") {
     size = LOGO_SIZE;
     innerHTML = logoMarkup(MICHIGAN_M_SRC, size);
-  } else if (HOME_IDS.has(city.id)) {
+  } else if (city.kind === "home") {
     size = HOME_SIZE;
     innerHTML = starMarkup(size);
-  } else if (TRAVEL_IDS.has(city.id)) {
+  } else if (city.kind === "travel") {
     innerHTML = dotMarkup(PIN_STYLES.travel, size);
   } else {
     innerHTML = dotMarkup(PIN_STYLES.work, size);
   }
 
+  wrap.dataset.cityId = city.id;
   wrap.style.cssText = `width:${HIT_SIZE}px;height:${HIT_SIZE}px;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;border-radius:50%;`;
   wrap.innerHTML = innerHTML;
   wrap.tabIndex = 0;
@@ -101,12 +97,16 @@ export default function SpinningGlobe() {
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [countries, setCountries] = useState([]);
   const [activeId, setActiveId] = useState(null);
+  // Set once the visitor picks a place, so the default London panel on
+  // desktop never overrides a real choice.
+  const pickedRef = useRef(false);
 
   // Stable click handler exposed to vanilla DOM events.
   const handlersRef = useRef({ onPinClick: () => {} });
   handlersRef.current.onPinClick = (id) => {
     const c = citiesById[id];
     if (!c) return;
+    pickedRef.current = true;
     setActiveId(id);
     const g = globeRef.current;
     if (g) {
@@ -119,6 +119,7 @@ export default function SpinningGlobe() {
   };
 
   const closePopup = () => {
+    pickedRef.current = true;
     setActiveId(null);
     const g = globeRef.current;
     if (g) {
@@ -173,23 +174,31 @@ export default function SpinningGlobe() {
       controls.enableZoom = false;
     }
     g.pointOfView({ lat: 20, lng: 20, altitude: 2.4 }, 0);
+    // On wide screens the panel has room beside the globe, so open it on
+    // London (home now). On phones it would cover the globe, so wait for a tap.
+    if (!pickedRef.current && window.matchMedia("(min-width: 901px)").matches) {
+      setActiveId("london");
+    }
   };
+
+  // Ring the selected pin. react-globe.gl owns each wrapper's transform, so
+  // only touch box-shadow here.
+  useEffect(() => {
+    const root = containerRef.current;
+    if (!root) return;
+    root.querySelectorAll("[data-city-id]").forEach((el) => {
+      el.style.boxShadow =
+        el.dataset.cityId === activeId
+          ? "0 0 0 3px rgba(153,221,200,.6)"
+          : "none";
+    });
+  }, [activeId, size.width]);
 
   const activeCity = activeId ? citiesById[activeId] : null;
 
   return (
     <>
-      <div
-        ref={containerRef}
-        style={{
-          position: "absolute",
-          inset: 0,
-          zIndex: 3,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
+      <div ref={containerRef} className="globe-stage">
         {size.width > 0 && (
           <Globe
             ref={globeRef}

@@ -1,175 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { useRouter } from "next/router";
-
-const ARCHIVE_ITEMS = [
-  { href: "/bio", label: "About Me" },
-  { href: "/gallery", label: "Creative Gallery" },
-];
-
-const linkBase = {
-  textDecoration: "none",
-  fontSize: 13,
-  padding: "8px 12px",
-  borderRadius: 8,
-  letterSpacing: ".01em",
-  fontFamily: "var(--font-sans)",
-  transition: "color .15s, background .15s",
-};
-
-const NavLink = ({ href, active, children }) => (
-  <Link
-    href={href}
-    style={{
-      ...linkBase,
-      fontWeight: active ? 600 : 500,
-      color: active ? "var(--ink)" : "var(--ink-muted)",
-    }}
-    onMouseEnter={(e) => {
-      if (!active) {
-        e.currentTarget.style.color = "var(--ink)";
-        e.currentTarget.style.background = "rgba(153,221,200,.12)";
-      }
-    }}
-    onMouseLeave={(e) => {
-      if (!active) {
-        e.currentTarget.style.color = "var(--ink-muted)";
-        e.currentTarget.style.background = "transparent";
-      }
-    }}
-  >
-    {children}
-  </Link>
-);
-
-const ArchiveDropdown = ({ activePath }) => {
-  const [open, setOpen] = useState(false);
-  const wrapRef = useRef(null);
-  const active = ARCHIVE_ITEMS.some((i) => i.href === activePath);
-
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpen(false);
-    };
-    const onKey = (e) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("mousedown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
-
-  return (
-    <div ref={wrapRef} style={{ position: "relative" }}>
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-haspopup="true"
-        aria-expanded={open}
-        style={{
-          ...linkBase,
-          fontWeight: active ? 600 : 500,
-          color: active ? "var(--ink)" : "var(--ink-muted)",
-          background: "transparent",
-          border: 0,
-          cursor: "pointer",
-        }}
-        onMouseEnter={(e) => {
-          if (!active) {
-            e.currentTarget.style.color = "var(--ink)";
-            e.currentTarget.style.background = "rgba(153,221,200,.12)";
-          }
-        }}
-        onMouseLeave={(e) => {
-          if (!active) {
-            e.currentTarget.style.color = "var(--ink-muted)";
-            e.currentTarget.style.background = "transparent";
-          }
-        }}
-      >
-        <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-          Archive
-          <svg
-            width="12"
-            height="12"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-            style={{
-              transition: "transform .15s",
-              transform: open ? "rotate(180deg)" : "none",
-            }}
-          >
-            <path d="M6 9l6 6 6-6" />
-          </svg>
-        </span>
-      </button>
-      {open && (
-        <div
-          style={{
-            position: "absolute",
-            top: "calc(100% + 6px)",
-            right: 0,
-            minWidth: 200,
-            background: "rgba(27,43,40,.96)",
-            border: "1px solid var(--line)",
-            borderRadius: "var(--radius-md)",
-            padding: 6,
-            backdropFilter: "blur(12px)",
-            WebkitBackdropFilter: "blur(12px)",
-            boxShadow: "var(--shadow-lift)",
-          }}
-        >
-          <div
-            style={{
-              fontSize: 10,
-              letterSpacing: ".1em",
-              textTransform: "uppercase",
-              color: "var(--ink-muted)",
-              padding: "8px 10px 4px",
-            }}
-          >
-            Previous site
-          </div>
-          {ARCHIVE_ITEMS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              style={{
-                display: "block",
-                textDecoration: "none",
-                fontSize: 13,
-                color: "var(--ink)",
-                padding: "8px 10px",
-                borderRadius: 7,
-                fontFamily: "var(--font-sans)",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = "rgba(153,221,200,.12)";
-                e.currentTarget.style.color = "var(--ink)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = "transparent";
-                e.currentTarget.style.color = "var(--ink)";
-              }}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-};
 
 const SocialIcon = ({ href, title, hoverColor, children }) => (
   <a
@@ -206,9 +36,6 @@ const SocialIcon = ({ href, title, hoverColor, children }) => (
 );
 
 const Navbar = () => {
-  const router = useRouter();
-  const path = router?.pathname || "/";
-
   return (
     <nav
       className="site-nav"
@@ -250,57 +77,20 @@ const Navbar = () => {
           }}
         />
         <span
+          className="nav-wordmark"
           style={{
-            display: "flex",
-            flexDirection: "column",
-            lineHeight: 1.08,
+            fontFamily: "var(--font-display)",
+            fontWeight: 500,
+            fontSize: 24,
+            lineHeight: "28px",
+            color: "var(--ink)",
           }}
         >
-          <span
-            style={{
-              fontWeight: 700,
-              fontSize: 16,
-              color: "var(--ink)",
-              letterSpacing: ".01em",
-            }}
-          >
-            Chris Zhang
-          </span>
-          <span
-            className="nav-tagline"
-            style={{
-              fontSize: 11,
-              color: "var(--ink-muted)",
-              letterSpacing: ".02em",
-            }}
-          >
-            Advancing the energy transition
-          </span>
+          Gaia
         </span>
       </Link>
 
-      <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-        <NavLink href="/" active={path === "/"}>
-          Home
-        </NavLink>
-        <NavLink
-          href="/save-the-world"
-          active={path === "/save-the-world"}
-        >
-          Save the World
-        </NavLink>
-        <ArchiveDropdown activePath={path} />
-
-        <div
-          className="nav-divider"
-          style={{
-            width: 1,
-            height: 22,
-            background: "var(--line)",
-            margin: "0 8px",
-          }}
-        />
-
+      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
         <SocialIcon
           href="https://github.com/chriszhang08"
           title="GitHub"

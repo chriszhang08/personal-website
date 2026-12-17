@@ -4,9 +4,9 @@ import london from "./london";
 import prague from "./prague";
 import calgary from "./calgary";
 import jupiter from "./jupiter";
-import deerfield from "./deerfield";
+import bhutan from "./bhutan";
 
-const cities = [houston, annarbor, london, prague, calgary, jupiter];
+const cities = [london, prague, annarbor, houston, jupiter, calgary, bhutan];
 
 export const citiesById = cities.reduce((acc, c) => {
   acc[c.id] = c;

@@ -7,7 +7,9 @@
 //   { type: 'image',      src, alt?, caption? }
 //   { type: 'link-card',  href, eyebrow, eyebrowColor?, title, description?, body?, cta? }
 //   { type: 'iframe',     src, title?, aspectRatio? }  // aspectRatio defaults to '16/9'
-import React, { useEffect } from "react";
+//   { type: 'gallery',    items: [{ src, title }], eyebrow?, caption? }
+//   { type: 'note',       eyebrow, text }
+import React, { useEffect, useRef } from "react";
 import { media } from "../lib/media";
 
 function HeaderBlock({ text, accent }) {
@@ -253,6 +255,112 @@ function IframeBlock({ src, title, aspectRatio = "16/9" }) {
   );
 }
 
+function GalleryBlock({ eyebrow, items, caption }) {
+  return (
+    <div style={{ marginBottom: 14 }}>
+      {eyebrow && (
+        <div
+          style={{
+            fontSize: 10,
+            fontWeight: 700,
+            letterSpacing: ".1em",
+            textTransform: "uppercase",
+            color: "#99ddc8",
+            marginBottom: 9,
+          }}
+        >
+          {eyebrow}
+        </div>
+      )}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+          gap: 8,
+        }}
+      >
+        {items.map((item) => (
+          <a
+            key={item.src}
+            href={media(item.src)}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={item.title}
+            style={{
+              display: "block",
+              borderRadius: 8,
+              overflow: "hidden",
+              border: "1px solid rgba(255,255,255,.12)",
+              background: "rgba(255,255,255,.04)",
+            }}
+          >
+            <img
+              src={media(item.src)}
+              alt={`${item.title} poster`}
+              loading="lazy"
+              style={{
+                width: "100%",
+                aspectRatio: "2 / 3",
+                objectFit: "cover",
+                objectPosition: "top",
+                display: "block",
+              }}
+            />
+          </a>
+        ))}
+      </div>
+      {caption && (
+        <div
+          style={{
+            fontSize: 12.5,
+            lineHeight: 1.55,
+            color: "rgba(255,255,255,.62)",
+            marginTop: 8,
+          }}
+        >
+          {caption}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function NoteBlock({ eyebrow, text }) {
+  return (
+    <div
+      style={{
+        border: "1px solid rgba(255,255,255,.12)",
+        borderRadius: 14,
+        padding: "12px 14px",
+        background: "rgba(255,255,255,.04)",
+        marginBottom: 14,
+      }}
+    >
+      <div
+        style={{
+          fontSize: 10,
+          fontWeight: 700,
+          letterSpacing: ".1em",
+          textTransform: "uppercase",
+          color: "#99ddc8",
+          marginBottom: 5,
+        }}
+      >
+        {eyebrow}
+      </div>
+      <div
+        style={{
+          fontSize: 13,
+          lineHeight: 1.55,
+          color: "rgba(255,255,255,.78)",
+        }}
+      >
+        {text}
+      </div>
+    </div>
+  );
+}
+
 function renderBlock(block, i, accent) {
   switch (block.type) {
     case "header":
@@ -285,12 +393,22 @@ function renderBlock(block, i, accent) {
           aspectRatio={block.aspectRatio}
         />
       );
+    case "gallery":
+      return <GalleryBlock key={i} {...block} />;
+    case "note":
+      return <NoteBlock key={i} {...block} />;
     default:
       return null;
   }
 }
 
 export default function CityPopup({ city, onClose }) {
+  const panelRef = useRef(null);
+  const cityId = city?.id;
+  useEffect(() => {
+    if (panelRef.current) panelRef.current.scrollTop = 0;
+  }, [cityId]);
+
   useEffect(() => {
     if (!city) return;
     const onKey = (e) => {
@@ -302,14 +420,14 @@ export default function CityPopup({ city, onClose }) {
 
   if (!city) return null;
   return (
+    // Position and size live in global.css (.city-panel) so the phone layout
+    // can turn it into a bottom sheet.
     <div
+      ref={panelRef}
+      className="city-panel"
+      role="dialog"
+      aria-label={city.label}
       style={{
-        position: "fixed",
-        top: 80,
-        right: 22,
-        width: 368,
-        maxWidth: "calc(100vw - 44px)",
-        maxHeight: "calc(100vh - 110px)",
         overflowY: "auto",
         zIndex: 30,
         background: "rgba(27,43,40,.9)",
@@ -354,7 +472,9 @@ export default function CityPopup({ city, onClose }) {
       >
         ✕
       </button>
-      {city.blocks.map((b, i) => renderBlock(b, i, city.accent))}
+      <div key={city.id}>
+        {city.blocks.map((b, i) => renderBlock(b, i, city.accent))}
+      </div>
     </div>
   );
 }

@@ -4,6 +4,7 @@ const jupiter = {
   label: "Jupiter",
   lat: 26.93,
   lon: -80.1,
+  kind: "work",
   accent: "#99ddc8",
   blocks: [
     {

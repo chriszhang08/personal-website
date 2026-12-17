@@ -1,6 +1,7 @@
 import Head from "next/head";
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Script from "next/script";
 
 const SpinningGlobe = dynamic(() => import("../components/SpinningGlobe"), {
   ssr: false,
@@ -62,14 +63,137 @@ function Stars({ count = 180 }) {
   );
 }
 
+const STAR_PATH =
+  "M12 2.5l2.95 6 6.6.96-4.78 4.66 1.13 6.58L12 17.6l-5.9 3.1 1.13-6.58L2.45 9.46l6.6-.96L12 2.5z";
+
+function Legend() {
+  const dot = (fill) => (
+    <span
+      aria-hidden="true"
+      style={{
+        width: 12,
+        height: 12,
+        borderRadius: "50%",
+        background: fill,
+        border: "2px solid #fff",
+        boxSizing: "border-box",
+        flex: "none",
+      }}
+    />
+  );
+  const items = [
+    {
+      icon: (
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path
+            d={STAR_PATH}
+            fill="#f5c542"
+            stroke="#fff"
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+          />
+        </svg>
+      ),
+      label: "Home now",
+    },
+    { icon: dot("#000000"), label: "Work" },
+    { icon: dot("#1e90ff"), label: "Travel" },
+    {
+      icon: (
+        <img
+          src="/michigan-m.png"
+          alt=""
+          width="16"
+          height="16"
+          style={{ width: 16, height: 16, objectFit: "contain" }}
+        />
+      ),
+      label: "School",
+    },
+  ];
+  return (
+    <div className="home-legend">
+      <ul>
+        {items.map((it) => (
+          <li key={it.label}>
+            {it.icon}
+            {it.label}
+          </li>
+        ))}
+      </ul>
+      <div className="home-eyebrow home-drag">Drag to spin</div>
+    </div>
+  );
+}
+
+function ClimateClock() {
+  const [mounted, setMounted] = useState(false);
+  const stripRef = useRef(null);
+  useEffect(() => setMounted(true), []);
+
+  // The widget sizes itself once its script loads, so measure the strip and
+  // publish the space it takes. The globe, legend and panel sit above it.
+  useEffect(() => {
+    const el = stripRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const root = document.documentElement;
+    const update = () => {
+      const bottom = parseFloat(getComputedStyle(el).bottom) || 0;
+      root.style.setProperty(
+        "--clock-space",
+        `${Math.ceil(el.offsetHeight + bottom + 12)}px`
+      );
+    };
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    window.addEventListener("resize", update);
+    update();
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", update);
+      root.style.removeProperty("--clock-space");
+    };
+  }, []);
+
+  return (
+    <section ref={stripRef} className="climate-strip" aria-label="Climate Clock">
+      <div className="climate-strip-label">
+        <div className="home-eyebrow">Climate Clock</div>
+        <div className="climate-strip-sub">
+          Time left to limit warming to 1.5°C.
+        </div>
+      </div>
+      <div className="climate-strip-widget">
+        {mounted && (
+          <>
+            <Script
+              src="https://climateclock.world/widget-v2.js"
+              strategy="afterInteractive"
+            />
+            <climate-clock />
+          </>
+        )}
+      </div>
+      <a
+        className="climate-strip-link"
+        href="https://climateclock.world"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        climateclock.world
+      </a>
+    </section>
+  );
+}
+
 export default function Home() {
   return (
     <>
       <Head>
-        <title>Chris Zhang</title>
+        <title>Gaia · Chris Zhang</title>
         <meta
           name="description"
-          content="Chris Zhang — advancing the energy transition."
+          content="Chris Zhang: technology for environmental impact."
         />
       </Head>
 
@@ -85,41 +209,22 @@ export default function Home() {
       >
         <Stars />
 
-        <div
-          style={{
-            position: "absolute",
-            left: "50%",
-            top: "53%",
-            width: "min(82vh, 820px)",
-            height: "min(82vh, 820px)",
-            transform: "translate(-50%, -50%)",
-            borderRadius: "50%",
-            zIndex: 2,
-            pointerEvents: "none",
-            background:
-              "radial-gradient(circle, rgba(153,221,200,.20) 0%, rgba(153,221,200,.06) 42%, rgba(153,221,200,0) 64%)",
-            filter: "blur(4px)",
-          }}
-        />
+        <div className="globe-glow" />
 
         <SpinningGlobe />
 
-        <div
-          style={{
-            position: "absolute",
-            left: "50%",
-            bottom: 22,
-            transform: "translateX(-50%)",
-            zIndex: 6,
-            fontSize: 12,
-            letterSpacing: ".06em",
-            color: "var(--ink-muted)",
-            pointerEvents: "none",
-            textTransform: "uppercase",
-          }}
-        >
-          Drag to spin
+        <div className="home-intro">
+          <div className="home-eyebrow">Advancing the energy transition</div>
+          <h1>Technology for environmental impact.</h1>
+          <p>
+            I build software for energy and climate. Spin the globe and click a
+            pin to see where, and what I wrote or made there.
+          </p>
         </div>
+
+        <Legend />
+
+        <ClimateClock />
       </div>
     </>
   );
