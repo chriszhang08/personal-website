@@ -5,29 +5,33 @@ import cities, { citiesById } from "../constants/cities";
 import CityPopup from "./CityPopup";
 
 const PALETTE = {
-  ocean: "#15294d",
-  land: "#5cba8e",
-  edge: "#3f9a72",
-  atmosphere: "#5fd0e0",
+  ocean: "#1d3a3d",
+  land: "#95bf74",
+  edge: "#659b5e",
+  atmosphere: "#99ddc8",
 };
 
 const COUNTRIES_URL =
   "https://unpkg.com/three-globe/example/country-polygons/ne_110m_admin_0_countries.geojson";
 
-const PIN_SIZE = 14;
-const HOME_SIZE = 22;
-const LOGO_SIZE = 26;
+const PIN_SIZE = 16;
+const HOME_SIZE = 24;
+const LOGO_SIZE = 28;
+// Invisible hit area around each marker so pins are easy to click and tap.
+const HIT_SIZE = 36;
 
-// TODO: replace with the actual uploaded filename for the Michigan M asset.
+// Original pin icons: gold star for home, black dots for work, blue dots for
+// travel, the Michigan M for school. A white ring keeps the dots legible over
+// the dark ocean and the willow-green land.
+const PIN_STYLES = {
+  work: { fill: "#000000", ring: "#ffffff" },
+  travel: { fill: "#1e90ff", ring: "#ffffff" },
+};
+
 const MICHIGAN_M_SRC = "/michigan-m.png";
 
-const PROFESSIONAL_IDS = new Set(["houston", "jupiter"]);
-const TRAVEL_IDS = new Set(["calgary", "prague"]);
-const HOME_IDS = new Set(["london"]);
-const LOGO_IDS = new Set(["annarbor"]);
-
-function dotMarkup(color, size) {
-  return `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${color};border:2px solid rgba(255,255,255,.85);box-shadow:0 2px 6px rgba(0,0,0,.5);transition:transform .15s;transform-origin:center;"></div>`;
+function dotMarkup({ fill, ring }, size) {
+  return `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${fill};border:2.5px solid ${ring};box-sizing:border-box;box-shadow:0 2px 6px rgba(0,0,0,.5);transition:transform .15s;transform-origin:center;"></div>`;
 }
 
 function starMarkup(size) {
@@ -46,22 +50,25 @@ function buildPinElement(city, onClick) {
 
   let innerHTML;
   let size = PIN_SIZE;
-  if (LOGO_IDS.has(city.id)) {
+  if (city.kind === "school") {
     size = LOGO_SIZE;
     innerHTML = logoMarkup(MICHIGAN_M_SRC, size);
-  } else if (HOME_IDS.has(city.id)) {
+  } else if (city.kind === "home") {
     size = HOME_SIZE;
     innerHTML = starMarkup(size);
-  } else if (TRAVEL_IDS.has(city.id)) {
-    innerHTML = dotMarkup("#1e90ff", size);
-  } else if (PROFESSIONAL_IDS.has(city.id)) {
-    innerHTML = dotMarkup("#000", size);
+  } else if (city.kind === "travel") {
+    innerHTML = dotMarkup(PIN_STYLES.travel, size);
   } else {
-    innerHTML = dotMarkup("#000", size);
+    innerHTML = dotMarkup(PIN_STYLES.work, size);
   }
 
-  wrap.style.cssText = `width:${size}px;height:${size}px;cursor:pointer;pointer-events:auto;`;
+  wrap.dataset.cityId = city.id;
+  wrap.style.cssText = `width:${HIT_SIZE}px;height:${HIT_SIZE}px;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;border-radius:50%;`;
   wrap.innerHTML = innerHTML;
+  wrap.tabIndex = 0;
+  wrap.setAttribute("role", "button");
+  wrap.setAttribute("aria-label", city.label || city.id);
+  wrap.title = city.label || "";
   const marker = wrap.firstElementChild;
 
   wrap.addEventListener("mouseenter", () => {
@@ -74,6 +81,12 @@ function buildPinElement(city, onClick) {
     e.stopPropagation();
     onClick(city.id);
   });
+  wrap.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      onClick(city.id);
+    }
+  });
 
   return wrap;
 }
@@ -84,12 +97,16 @@ export default function SpinningGlobe() {
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [countries, setCountries] = useState([]);
   const [activeId, setActiveId] = useState(null);
+  // Set once the visitor picks a place, so the default London panel on
+  // desktop never overrides a real choice.
+  const pickedRef = useRef(false);
 
   // Stable click handler exposed to vanilla DOM events.
   const handlersRef = useRef({ onPinClick: () => {} });
   handlersRef.current.onPinClick = (id) => {
     const c = citiesById[id];
     if (!c) return;
+    pickedRef.current = true;
     setActiveId(id);
     const g = globeRef.current;
     if (g) {
@@ -102,6 +119,7 @@ export default function SpinningGlobe() {
   };
 
   const closePopup = () => {
+    pickedRef.current = true;
     setActiveId(null);
     const g = globeRef.current;
     if (g) {
@@ -156,23 +174,31 @@ export default function SpinningGlobe() {
       controls.enableZoom = false;
     }
     g.pointOfView({ lat: 20, lng: 20, altitude: 2.4 }, 0);
+    // On wide screens the panel has room beside the globe, so open it on
+    // London (home now). On phones it would cover the globe, so wait for a tap.
+    if (!pickedRef.current && window.matchMedia("(min-width: 901px)").matches) {
+      setActiveId("london");
+    }
   };
+
+  // Ring the selected pin. react-globe.gl owns each wrapper's transform, so
+  // only touch box-shadow here.
+  useEffect(() => {
+    const root = containerRef.current;
+    if (!root) return;
+    root.querySelectorAll("[data-city-id]").forEach((el) => {
+      el.style.boxShadow =
+        el.dataset.cityId === activeId
+          ? "0 0 0 3px rgba(153,221,200,.6)"
+          : "none";
+    });
+  }, [activeId, size.width]);
 
   const activeCity = activeId ? citiesById[activeId] : null;
 
   return (
     <>
-      <div
-        ref={containerRef}
-        style={{
-          position: "absolute",
-          inset: 0,
-          zIndex: 3,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
+      <div ref={containerRef} className="globe-stage">
         {size.width > 0 && (
           <Globe
             ref={globeRef}
@@ -199,6 +225,8 @@ export default function SpinningGlobe() {
             htmlElementVisibilityModifier={(el, isVisible) => {
               el.style.opacity = isVisible ? "1" : "0";
               el.style.pointerEvents = isVisible ? "auto" : "none";
+              el.tabIndex = isVisible ? 0 : -1;
+              el.setAttribute("aria-hidden", isVisible ? "false" : "true");
             }}
             onGlobeReady={handleReady}
           />

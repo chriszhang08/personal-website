@@ -1,12 +1,14 @@
+@import "./tokens.css";
+
 html,
 body {
   padding: 0;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
-    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.6;
-  font-size: 18px;
-  background: #05040a;
+  font-size: 17px;
+  color: var(--ink);
+  background: var(--surface-100);
 }
 
 @keyframes tw {
@@ -50,4 +52,304 @@ img {
 
 button {
   outline: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Navbar on narrow screens: inline styles set the desktop layout, so these
+   overrides need !important. */
+@media (max-width: 720px) {
+  .site-nav {
+    padding: 0 12px !important;
+  }
+  .nav-brand img {
+    height: 32px !important;
+  }
+}
+
+/* ---------- Home: globe first ---------- */
+:root {
+  --clock-space: 104px; /* measured at runtime by the Climate Clock strip */
+  --panel-w: 384px;
+}
+
+.globe-stage {
+  position: absolute;
+  top: 64px;
+  bottom: var(--clock-space);
+  left: 360px;
+  right: calc(var(--panel-w) + 44px);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.globe-glow {
+  position: absolute;
+  top: calc((64px + 100vh - var(--clock-space)) / 2);
+  left: calc(360px + (100vw - 360px - var(--panel-w) - 44px) / 2);
+  width: min(70vh, 720px);
+  height: min(70vh, 720px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(153, 221, 200, 0.2) 0%,
+    rgba(153, 221, 200, 0.06) 42%,
+    rgba(153, 221, 200, 0) 64%
+  );
+  filter: blur(4px);
+}
+
+.home-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--pearl-aqua);
+}
+
+.home-intro {
+  position: absolute;
+  left: 40px;
+  top: 92px;
+  width: 300px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.home-intro h1 {
+  margin: 0;
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: -0.8px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.home-intro p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.home-legend {
+  position: absolute;
+  left: 48px;
+  bottom: calc(var(--clock-space) + 28px);
+  width: 236px;
+  z-index: 5;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.home-legend ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.home-legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 16px;
+}
+.home-legend .home-drag {
+  margin-top: 16px;
+  color: var(--ink-muted);
+}
+
+.city-panel {
+  position: fixed;
+  top: 80px;
+  right: 22px;
+  width: var(--panel-w);
+  max-width: calc(100vw - 44px);
+  max-height: calc(100vh - 80px - var(--clock-space));
+}
+
+.climate-strip {
+  position: absolute;
+  left: 48px;
+  right: 22px;
+  bottom: 20px;
+  z-index: 6;
+  min-height: 68px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 10px 24px;
+  border: 1px solid var(--line);
+  border-radius: 6px 24px 6px 24px;
+  background: rgba(27, 43, 40, 0.92);
+}
+.climate-strip-label {
+  flex: none;
+  width: 200px;
+}
+.climate-strip-sub {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-muted);
+}
+.climate-strip-widget {
+  flex: 1;
+  min-width: 0;
+}
+.climate-strip-widget climate-clock {
+  display: block;
+  width: 100%;
+}
+.climate-strip-link {
+  flex: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pearl-aqua);
+}
+.climate-strip-link:hover {
+  color: var(--ink);
+}
+
+/* Mid widths: keep the name, and let the globe use the width beside it. */
+@media (max-width: 1199px) {
+  .home-intro {
+    top: 80px;
+    left: 24px;
+    width: 250px;
+    gap: 8px;
+  }
+  .home-intro h1 {
+    font-size: 40px;
+  }
+  .home-intro p {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .globe-stage {
+    left: 290px;
+  }
+  .globe-glow {
+    left: calc(290px + (100vw - 290px - var(--panel-w) - 44px) / 2);
+  }
+  .home-legend {
+    left: 24px;
+  }
+  .climate-strip {
+    left: 22px;
+  }
+}
+
+/* Phones and small tablets: globe full width, panel becomes a bottom sheet. */
+@media (max-width: 900px) {
+  .globe-stage {
+    top: 284px;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--clock-space) + 40px);
+  }
+  .globe-glow {
+    left: 50%;
+    top: calc((284px + 100vh - var(--clock-space) - 40px) / 2);
+    width: min(96vw, 60vh);
+    height: min(96vw, 60vh);
+  }
+  .home-intro {
+    display: flex;
+    top: 72px;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    gap: 6px;
+  }
+  .home-intro h1 {
+    font-size: 36px;
+  }
+  .home-intro p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .home-legend {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    bottom: calc(var(--clock-space) + 8px);
+    font-size: 12px;
+  }
+  .home-legend ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 14px;
+  }
+  .home-legend .home-drag {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 10px;
+  }
+  .city-panel {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-width: none;
+    max-height: 50vh;
+    border-radius: 18px 18px 0 0 !important;
+    padding: 20px !important;
+    animation: citySheetIn 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+  }
+  .climate-strip {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding: 10px 14px;
+    min-height: 0;
+  }
+  .climate-strip-label {
+    width: auto;
+    flex: 1;
+  }
+  .climate-strip-sub {
+    font-size: 12px;
+  }
+  .climate-strip-widget {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+
+@keyframes citySheetIn {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }

@@ -4,7 +4,8 @@ const calgary = {
   label: "Calgary",
   lat: 51.0447,
   lon: -114.0719,
-  accent: "#f5c542",
+  kind: "travel",
+  accent: "#99ddc8",
   blocks: [
     {
       type: "header",
@@ -30,6 +31,16 @@ const calgary = {
     //   src: "travelpics/calgary-hydrogen.jpg",
     //   alt: "Me at the Canadian Hydrogen Convention",
     // },
+    {
+      type: "link-card",
+      href: "https://substack.com/@chriszhang08/p-162276873?utm_source=profile&utm_medium=reader2",
+      eyebrow: "From my Substack",
+      title: "Hydrogen, a Commodity Perspective",
+      description:
+        "Why hydrogen — three times more energy-dense than diesel — still only serves 3% of global energy demand, and what production, transport, and end-use barriers stand between it and a real tradable commodity.",
+      body: "Green hydrogen is still 3–9x more expensive than its fossil-derived equivalent, and the molecule is small enough to leak through steel. The wedge industries that could pull it through anyway: green steel and heavy mining, where electrification simply isn't an option.",
+      cta: "Read on Substack →",
+    },
     {
       type: "link-card",
       href: "https://edmontonglobal.ca/news/media-release-global-student-teams-compete-for-10000-prize-in-hydrogen-innovation-challenge/",

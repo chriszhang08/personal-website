@@ -3,13 +3,13 @@ import * as React from "react";
 import { Copyright } from "./copyright";
 import { LinkGrid } from "./linkGrid";
 import { SocialMediaLinks } from "./socialMediaLinks.jsx";
-import colors from "../../styles/config/colors";
 
 const Footer = () => (
   <Box
     as="footer"
     role="contentinfo"
-    bg={colors.olive}
+    bg="var(--surface-200)"
+    borderTop="1px solid var(--line)"
     height="14vh"
     justifyItems="center"
   >

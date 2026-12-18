@@ -4,6 +4,7 @@ const annarbor = {
   label: "Ann Arbor",
   lat: 42.28,
   lon: -83.74,
+  kind: "school",
   accent: "#FFCB05",
   blocks: [
     {
@@ -31,6 +32,16 @@ const annarbor = {
       type: "paragraph",
       text: `Built my Master's thesis around hydrogen storage optimization using RL — 
       turns out methanol is actually kind of promising for the energy transition. Who knew?`,
+    },
+    {
+      type: "link-card",
+      href: "https://open.substack.com/pub/chriszhang08/p/hydrogen-storage-isnt-a-battery-and?r=17stkd&utm_campaign=post-expanded-share&utm_medium=post%20viewer",
+      eyebrow: "From my Substack · Thesis",
+      title: "Hydrogen Storage Isn't a Battery — And That Changes Everything",
+      description:
+        "What my Master's thesis found when I pitted liquid H2, ammonia, methanol, and LOHC against each other using a Monte Carlo market simulator and a reinforcement-learning trading agent.",
+      body: "Round-trip friction is everything: hydrogen prices need to swing by ~10% before storage even activates, so the universal 'long-duration battery' framing is wrong. Ammonia wins — but the real takeaway is that hydrogen's value lives in industrial value chains, not in soaking up spare renewables.",
+      cta: "Read on Substack →",
     },
     {
       type: "link-card",
