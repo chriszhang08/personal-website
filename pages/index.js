@@ -216,10 +216,12 @@ export default function Home() {
         <div className="home-intro">
           <h1>Gaia</h1>
           <p>
-            In Hesiod she arrives just after Chaos: the Earth as a mother,
-            holding sky and sea. Lovelock took the name for a planet that
-            regulates its own life. Today the word is a duty — one climate,
-            one body, and no one standing outside it.
+            Gaia is the literary form of the Greek word for earth, personified
+            as a mother, who bore the sky, the sea, and the mountains from
+            herself. The Greeks swore their oaths by her, gave their dead back
+            to her, and told that Delphi had been hers before Apollo. Today
+            the word is a duty - one climate, one body, one source - the
+            mother everyone still relies on.
           </p>
         </div>
 
