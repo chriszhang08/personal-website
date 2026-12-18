@@ -49,11 +49,6 @@ const prague = {
       caption:
         "Movie posters I designed on the side. Fantastic Mr. Fox was my first: my favorite Wes Anderson film, so I centered the tree per his framing.",
     },
-    {
-      type: "note",
-      eyebrow: "Travel note · Sweden",
-      text: `Maby Park and Hotel, Sweden — the kind of design choice you only notice on a layover. Shower and toilet detached from the room. Shower water shuts off after 20 seconds. Door handle so high you'd struggle if you were under 5'4". More sustainable than any comparable US facility, and I genuinely enjoyed it more.`,
-    },
   ],
 };
 

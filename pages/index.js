@@ -193,7 +193,7 @@ export default function Home() {
         <title>Gaia · Chris Zhang</title>
         <meta
           name="description"
-          content="Chris Zhang: technology for environmental impact."
+          content="Gaia — the Earth named as a living body, and what that asks of us now."
         />
       </Head>
 
@@ -214,11 +214,12 @@ export default function Home() {
         <SpinningGlobe />
 
         <div className="home-intro">
-          <div className="home-eyebrow">Advancing the energy transition</div>
-          <h1>Technology for environmental impact.</h1>
+          <h1>Gaia</h1>
           <p>
-            I build software for energy and climate. Spin the globe and click a
-            pin to see where, and what I wrote or made there.
+            In Hesiod she arrives just after Chaos: the Earth as a mother,
+            holding sky and sea. Lovelock took the name for a planet that
+            regulates its own life. Today the word is a duty — one climate,
+            one body, and no one standing outside it.
           </p>
         </div>
 

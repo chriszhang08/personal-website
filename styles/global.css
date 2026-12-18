@@ -140,15 +140,16 @@ h3 {
 }
 .home-intro h1 {
   margin: 0;
-  font-size: 38px;
-  line-height: 1.1;
-  letter-spacing: -0.5px;
+  font-size: 52px;
+  line-height: 1;
+  letter-spacing: -0.8px;
+  font-weight: 500;
   color: var(--ink);
 }
 .home-intro p {
   margin: 0;
   font-size: 15px;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--ink-muted);
 }
 
@@ -232,16 +233,24 @@ h3 {
   color: var(--ink);
 }
 
-/* Mid widths: drop the intro copy so the globe keeps its room. */
+/* Mid widths: keep the name, and let the globe use the width beside it. */
 @media (max-width: 1199px) {
   .home-intro {
-    display: none;
+    top: 96px;
+    left: 24px;
+    width: 220px;
+  }
+  .home-intro h1 {
+    font-size: 40px;
+  }
+  .home-intro p {
+    font-size: 13.5px;
   }
   .globe-stage {
-    left: 0;
+    left: 260px;
   }
   .globe-glow {
-    left: calc((100vw - var(--panel-w) - 44px) / 2);
+    left: calc(260px + (100vw - 260px - var(--panel-w) - 44px) / 2);
   }
   .home-legend {
     left: 24px;
@@ -254,14 +263,14 @@ h3 {
 /* Phones and small tablets: globe full width, panel becomes a bottom sheet. */
 @media (max-width: 900px) {
   .globe-stage {
-    top: 132px;
+    top: 250px;
     left: 0;
     right: 0;
     bottom: calc(var(--clock-space) + 40px);
   }
   .globe-glow {
     left: 50%;
-    top: calc((132px + 100vh - var(--clock-space) - 40px) / 2);
+    top: calc((250px + 100vh - var(--clock-space) - 40px) / 2);
     width: min(96vw, 60vh);
     height: min(96vw, 60vh);
   }
@@ -274,10 +283,11 @@ h3 {
     gap: 6px;
   }
   .home-intro h1 {
-    font-size: 26px;
+    font-size: 36px;
   }
   .home-intro p {
-    display: none;
+    font-size: 14px;
+    line-height: 1.5;
   }
   .home-legend {
     left: 12px;

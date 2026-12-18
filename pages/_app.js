@@ -76,7 +76,7 @@ export default function App({ Component, pageProps }) {
         <Flex direction={"column"} flexFlow="column" minHeight="100vh">
           <Head>
             <title>Chris Zhang</title>
-            <meta name="description" content="Chris Zhang: technology for environmental impact." />
+            <meta name="description" content="Gaia — the Earth named as a living body, and what that asks of us now." />
           </Head>
           <Navbar />
           {/* Main content */}

@@ -69,25 +69,13 @@ const Navbar = () => {
       >
         <img
           src="/logo-pearl.png"
-          alt="Chris Zhang logo"
+          alt="Chris Zhang"
           style={{
             height: 40,
             width: "auto",
             display: "block",
           }}
         />
-        <span
-          className="nav-wordmark"
-          style={{
-            fontFamily: "var(--font-display)",
-            fontWeight: 500,
-            fontSize: 24,
-            lineHeight: "28px",
-            color: "var(--ink)",
-          }}
-        >
-          Gaia
-        </span>
       </Link>
 
       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
